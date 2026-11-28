@@ -268,6 +268,18 @@ Transformers 5.x are not supported. Create a fresh Python 3.10 environment
 instead of installing into an interpreter that already has incompatible
 versions.
 
+You can check an existing environment before running AuK with the
+dependency-free checker:
+
+```bash
+python3 scripts/check_environment.py
+```
+
+It prints a pass/fail table for Python, PyTorch, TorchVision, and Transformers,
+checks for the import-time `torchaudio` and `torchdiffeq` modules plus the
+optional `gradio` demo dependency, and exits non-zero when a required check
+fails. A missing `gradio` is reported but does not fail the check.
+
 `auk-infer` and `auk.model.cfm_edit` import TorchAudio and `torchdiffeq` at
 module load time. Both come with the core install; the optional `infer` extra
 above is an explicitly named, version-bounded alias for those two packages and
