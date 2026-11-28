@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import math
 import os
+import re
 
 import torch
 import torchaudio
@@ -351,6 +352,15 @@ def get_gen_duration(
     if audio:
         info = torchaudio.info(audio)
         ref_seconds = info.num_frames / info.sample_rate
+
+    if gen_text and ref_seconds is None:
+        # Text-only Instruct TTS has no reference clip, but the CLI accepts --gen_text
+        # as the length hint. Estimate the spoken length with the same weights used by
+        # the Prompt Enhancer (0.21 s per CJK character, 0.30 s per English word).
+        text = str(gen_text)
+        zh_chars = len(re.findall(r"[\u3400-\u4dbf\u4e00-\u9fff]", text))
+        en_words = len(re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)*", text))
+        return max(0.4, zh_chars * 0.21 + en_words * 0.30)
 
     if ref_text and gen_text and ref_seconds is not None:
         return ref_seconds * len(gen_text.encode("utf-8")) / max(1, len(ref_text.encode("utf-8"))) / speed
