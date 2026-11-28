@@ -214,6 +214,9 @@ source .venv/bin/activate
 # Core inference and CLI only
 uv pip install -e .
 
+# Explicit, version-bounded inference runtime (already part of core)
+uv pip install -e ".[infer]"
+
 # Core inference + Gradio + Prompt Enhancer + ASR
 uv pip install -e ".[gradio]"
 
@@ -237,6 +240,9 @@ conda activate auk
 # Core inference and CLI only
 pip install -e .
 
+# Explicit, version-bounded inference runtime (already part of core)
+pip install -e ".[infer]"
+
 # Core inference + Gradio + Prompt Enhancer + ASR
 pip install -e ".[gradio]"
 
@@ -253,6 +259,21 @@ pip install -e ".[gradio,train]"
 The default installation includes PyTorch, TorchAudio, and TorchVision. If your
 platform requires a specific CPU or CUDA build, install a matching PyTorch stack
 for your platform first, then install AuK with either command above.
+
+**Supported environment.** AuK is developed and validated on Python 3.10 (see
+`.python-version`) with PyTorch 2.7.x, TorchVision 0.22.x, and Transformers 4.x
+(validated on 4.57). The pins in `pyproject.toml` deliberately stay on those
+tested lines; newer major versions such as Python 3.12+, PyTorch 2.8+, and
+Transformers 5.x are not supported. Create a fresh Python 3.10 environment
+instead of installing into an interpreter that already has incompatible
+versions.
+
+`auk-infer` and `auk.model.cfm_edit` import TorchAudio and `torchdiffeq` at
+module load time. Both come with the core install; the optional `infer` extra
+above is an explicitly named, version-bounded alias for those two packages and
+is useful for import smoke tests. The Gradio demo additionally requires the
+`gradio` extra, which supplies `gradio` itself together with the Prompt
+Enhancer and ASR dependencies.
 
 ### Download the weights
 **🤗 HuggingFace**

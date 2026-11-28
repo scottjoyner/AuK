@@ -48,6 +48,16 @@ gradio = [
     "modelscope>=1.20,<2",
 ]
 
+# Import-time inference runtime (auk.infer.infer_cli, auk.model.cfm_edit).
+# These packages are part of the core install as well; the named extra gives
+# smoke tests and minimal installs an explicit, version-bounded target that
+# mirrors the tested PyTorch line.
+# Install with: pip install -e ".[infer]"
+infer = [
+    "torchaudio>=2.7,<2.8",
+    "torchdiffeq>=0.2.4,<0.3",
+]
+
 # ComfyUI nodes, Prompt Enhancer, cloud ASR, and local SenseVoice fallback.
 # Install with: pip install -e ".[comfyui]"
 comfyui = [
