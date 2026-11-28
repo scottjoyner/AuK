@@ -23,10 +23,12 @@ import torch
 import torchaudio
 import yaml
 from openai import OpenAI, OpenAIError
-from tencentcloud.asr.v20190614 import asr_client, models as asr_models
+from tencentcloud.asr.v20190614 import asr_client
+from tencentcloud.asr.v20190614 import models as asr_models
 from tencentcloud.common import credential
 from tencentcloud.common.profile.client_profile import ClientProfile
 from tencentcloud.common.profile.http_profile import HttpProfile
+
 
 _CONFIG_PATH = Path(__file__).with_name("pe.config.yaml")
 _PE_CONFIG = yaml.safe_load(_CONFIG_PATH.read_text(encoding="utf-8"))
