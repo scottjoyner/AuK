@@ -36,7 +36,9 @@ jobs:
         run: pre-commit run --all-files
 
       - name: Compile sources
-        run: python3 -m compileall -q src
+        # scripts/check_environment.py is standalone (no AuK install needed), so
+        # compile it here too instead of letting CI reach it only at runtime.
+        run: python3 -m compileall -q src scripts
 
       - name: Build wheel
         run: python3 -m build --wheel

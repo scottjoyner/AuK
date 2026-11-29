@@ -101,12 +101,21 @@ Before requesting review, run the repository quality gate:
 ruff check .
 ruff format --check .
 pre-commit run --all-files
-python3 -m compileall -q src
+python3 -m compileall -q src scripts
+python3 scripts/check_environment.py
 ```
 
 The pre-commit hooks run Ruff lint fixes, Ruff formatting, import sorting, and
 YAML validation. Some hooks update files in place. Review those edits, stage
 them, and rerun `pre-commit run --all-files` until every hook passes.
+
+When changing dependency pins or the supported interpreter range, also run the
+dependency-free checker shown above. It prints a pass/fail table for Python,
+PyTorch, TorchVision, and Transformers, checks the import-time modules
+`torchaudio` and `torchdiffeq` plus the optional `gradio` demo dependency, and
+exits non-zero when a required check fails. CI runs it as a non-blocking report
+because the bare runner has no PyTorch stack installed; the other quality-gate
+steps are blocking.
 
 Changes to the Gradio interface should also pass this lightweight UI smoke test:
 
