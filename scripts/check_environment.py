@@ -28,7 +28,13 @@ OPTIONAL_MODULES = ("gradio",)
 
 
 def parse_version(text: str) -> tuple[int, ...] | None:
-    """Extract a leading numeric version, e.g. '2.14.1+cu130' -> (2, 14, 1)."""
+    """Extract a leading numeric version, e.g. '2.14.1+cu130' -> (2, 14, 1).
+
+    Missing values are reported as unparseable instead of raising, so callers can
+    treat an absent version like any other unsupported/missing dependency.
+    """
+    if not text:
+        return None
     match = re.match(r"\s*v?(\d+(?:\.\d+){0,2})", text)
     if match is None:
         return None
