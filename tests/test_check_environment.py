@@ -116,6 +116,23 @@ def test_dependency_version_ranges(monkeypatch, capsys, checker, package: str, f
         assert "not installed" in row_for(output, package)
 
 
+@pytest.mark.parametrize(
+    ("package", "found"),
+    [
+        ("torch", "2.7.0"),
+        ("transformers", "4.52.0"),
+    ],
+)
+def test_minimum_version_boundary_is_inclusive(monkeypatch, capsys, checker, package: str, found: str) -> None:
+    """An exact minimum, with no patch-level suffix, satisfies the range."""
+    fake_environment(monkeypatch, checker, versions={package: found})
+
+    assert checker.main() == 0
+    row = row_for(capsys.readouterr().out, package)
+    assert found in row
+    assert row.endswith("PASS")
+
+
 def test_module_version_prefers_distribution_metadata(monkeypatch, checker) -> None:
     def forbidden_import(name: str):
         raise AssertionError(f"__version__ fallback must not run for {name!r}")
