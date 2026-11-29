@@ -252,6 +252,19 @@ def test_missing_optional_module_is_non_blocking(
     assert "Result: PASS" in output
 
 
+def test_absent_optional_module_row_describes_absence(monkeypatch, capsys, checker) -> None:
+    """The gradio row labels a missing optional package without treating it as an issue."""
+    fake_environment(monkeypatch, checker, present={"gradio": False})
+
+    assert checker.main() == 0
+    output = capsys.readouterr().out
+    row = row_for(output, "gradio")
+    assert "not installed (optional)" in row
+    assert "optional (gradio extra)" in row
+    assert row.endswith("INFO")
+    assert "Issues:" not in output
+
+
 @pytest.mark.parametrize("missing", ["torchaudio", "torchdiffeq"])
 def test_missing_required_module_fails(monkeypatch, capsys, checker, missing: str) -> None:
     fake_environment(monkeypatch, checker, present={missing: False})
