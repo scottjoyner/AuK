@@ -40,6 +40,10 @@ jobs:
         # compile it here too instead of letting CI reach it only at runtime.
         run: python3 -m compileall -q src scripts
 
+      - name: Test environment checker helpers
+        # Pure-stdlib tests; no AuK install or PyTorch stack required.
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
       - name: Build wheel
         run: python3 -m build --wheel
 
